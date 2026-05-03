@@ -1,0 +1,34 @@
+[
+    {
+      "invoice_id": "INV-001",
+      "invoice_date": "2026-05-01",
+      "client_name": "ООО Ромашка",
+      "client_inn": "7707083893",
+      "client_address": "г. Москва, ул. Ленина, д. 15, оф. 204",
+      "client_phone": "+7 (495) 123-45-67",
+      "seller_name": "ИП Иванов И.И.",
+      "seller_inn": "123456789012",
+      "seller_address": "г. Москва, ул. Профсоюзная, д. 42",
+      "seller_phone": "+7 (916) 777-88-99",
+      "items": [
+        {"product": "Ноутбук Dell XPS 13", "qty": 1, "unit": "шт", "price": 145000, "total_price": 145000},
+        {"product": "Мышь Logitech MX Master 3S", "qty": 2, "unit": "шт", "price": 8500, "total_price": 17000}
+      ]
+    },
+    {
+      "invoice_id": "INV-002",
+      "invoice_date": "2026-05-02",
+      "client_name": "ИП Сидоров А.В.",
+      "client_inn": "123456789012",
+      "client_address": "г. Санкт-Петербург, пр. Невский, 87",
+      "client_phone": "+7 (921) 555-33-22",
+      "seller_name": "ИП Иванов И.И.",
+      "seller_inn": "123456789012",
+      "seller_address": "г. Москва, ул. Профсоюзная, д. 42",
+      "seller_phone": "+7 (916) 777-88-99",
+      "items": [
+        {"product": "Монитор Samsung 27\"", "qty": 1, "unit": "шт", "price": 28500, "total_price": 28500},
+        {"product": "Клавиатура Keychron K3", "qty": 1, "unit": "шт", "price": 12500, "total_price": 12500}
+      ]
+    }
+  ]

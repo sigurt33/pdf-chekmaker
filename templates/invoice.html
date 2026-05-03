@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>Счёт № {{ invoice_id }} от {{ invoice_date }}</title>
+  <!-- Явная подстройка кириллицы: локальный DejaVu (если лежит в fonts/) + Roboto с Google Fonts -->
+  <style>
+    @font-face {
+      font-family: 'DejaVu Sans';
+      font-style: normal;
+      font-weight: 400;
+      src: local('DejaVu Sans'), url('../fonts/DejaVuSans.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'DejaVu Sans';
+      font-style: normal;
+      font-weight: 700;
+      src: local('DejaVu Sans Bold'), url('../fonts/DejaVuSans-Bold.ttf') format('truetype');
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    @page {
+      size: A4;
+      margin: 2cm;
+    }
+    body {
+      font-family: 'DejaVu Sans', 'Roboto', Arial, Helvetica, sans-serif;
+      font-size: 12pt;
+      color: #1a1a1a;
+      line-height: 1.35;
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      text-align: center;
+      font-size: 16pt;
+      font-weight: 700;
+      margin: 0 0 1.2rem 0;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .meta-grid {
+      display: table;
+      width: 100%;
+      margin-bottom: 1.25rem;
+    }
+    .meta-row {
+      display: table-row;
+    }
+    .meta-cell {
+      display: table-cell;
+      width: 50%;
+      vertical-align: top;
+      padding-right: 0.75rem;
+    }
+    .card {
+      border: 1px solid #cfd4dc;
+      border-radius: 4px;
+      padding: 0.65rem 0.85rem;
+      background: linear-gradient(to bottom right, #fafbfc 0%, #f3f5f7 100%);
+      min-height: 6.5rem;
+    }
+    .card h2 {
+      margin: 0 0 0.45rem 0;
+      font-size: 10pt;
+      color: #5c6570;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+    .card p {
+      margin: 0.15rem 0;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    table.items {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 0.75rem 0;
+      table-layout: fixed;
+    }
+    table.items th,
+    table.items td {
+      border: 1px solid #6b7280;
+      padding: 0.4rem 0.45rem;
+      vertical-align: top;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    table.items th {
+      background: #e8ecf1;
+      font-weight: 700;
+      text-align: center;
+      font-size: 10.5pt;
+    }
+    table.items td.num {
+      text-align: center;
+      width: 4%;
+    }
+    table.items td.qty,
+    table.items td.price,
+    table.items td.sum {
+      text-align: right;
+      white-space: nowrap;
+    }
+    table.items td.name {
+      text-align: left;
+    }
+    table.items td.unit {
+      text-align: center;
+      width: 8%;
+    }
+    .total {
+      text-align: right;
+      font-size: 13pt;
+      font-weight: 700;
+      margin-top: 0.75rem;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid #6b7280;
+      border-radius: 4px;
+      background: #f0f4f8;
+      display: inline-block;
+      float: right;
+      clear: both;
+    }
+    .footnote {
+      clear: both;
+      padding-top: 2rem;
+      font-size: 9pt;
+      color: #6b7280;
+      border-top: 1px dashed #cfd4dc;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Счёт № {{ invoice_id }} от {{ invoice_date }}</h1>
+
+  <div class="meta-grid">
+    <div class="meta-row">
+      <div class="meta-cell">
+        <div class="card">
+          <h2>Поставщик</h2>
+          <p><strong>{{ seller_name }}</strong></p>
+          <p>ИНН: {{ seller_inn }}</p>
+          <p>{{ seller_address }}</p>
+          <p>Тел.: {{ seller_phone }}</p>
+        </div>
+      </div>
+      <div class="meta-cell">
+        <div class="card">
+          <h2>Покупатель</h2>
+          <p><strong>{{ client_name }}</strong></p>
+          <p>ИНН: {{ client_inn }}</p>
+          <p>{{ client_address }}</p>
+          <p>Тел.: {{ client_phone }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <table class="items">
+    <thead>
+      <tr>
+        <th class="num">№</th>
+        <th>Наименование</th>
+        <th>Кол-во</th>
+        <th>Ед.</th>
+        <th>Цена</th>
+        <th>Сумма</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td class="num">{{ loop.index }}</td>
+        <td class="name">{{ item.product }}</td>
+        <td class="qty">{{ item.qty }}</td>
+        <td class="unit">{{ item.unit }}</td>
+        <td class="price">{{ item.price | money_ru }} ₽</td>
+        <td class="sum">{{ item.total_price | money_ru }} ₽</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="total">Итого: {{ total_amount | money_ru }} ₽</div>
+
+  <p class="footnote">
+    Документ сформирован автоматически. без печати и подписи имеет юридическую силу при наличии договорённости сторон.
+  </p>
+</body>
+</html>
